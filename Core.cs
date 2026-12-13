@@ -34,7 +34,7 @@ public class Core : Plugin
     public override string Name => "FairScpSelection";
     public override string Description => "Reworked SCP selection system that prioritizes player preferences";
     public override string Author => "CosmosZvezdochkin";
-    public override Version Version => new(1, 2, 0);
+    public override Version Version => new(1, 2, 1);
     public override Version RequiredApiVersion => new(LabApiProperties.CompiledVersion);
     
     internal static Core Singleton;
