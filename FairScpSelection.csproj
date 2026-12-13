@@ -62,20 +62,20 @@
           <HintPath>$(EXILED_REFERENCES)\0Harmony.dll</HintPath>
             <Private>false</Private>
         </Reference>
-        <Reference Include="Assembly-CSharp">
-          <HintPath>$(EXILED_REFERENCES)\Assembly-CSharp-Publicized.dll</HintPath>
-        </Reference>
-        <Reference Include="Assembly-CSharp-firstpass">
-          <HintPath>$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll</HintPath>
-        </Reference>
         <Reference Include="CommandSystem.Core">
-          <HintPath>$(EXILED_REFERENCES)\CommandSystem.Core.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\15.0\CommandSystem.Core.dll</HintPath>
         </Reference>
-        <Reference Include="LabApi, Version=1.1.7.0, Culture=neutral, processorArchitecture=Amd64">
-          <HintPath>packages\Northwood.LabAPI.1.1.7\lib\net48\LabApi.dll</HintPath>
+        <Reference Include="DigitalDust">
+          <HintPath>$(EXILED_REFERENCES)\15.0\DigitalDust.dll</HintPath>
+        </Reference>
+        <Reference Include="LabApi, Version=2.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+          <HintPath>packages\Northwood.LabAPI.2.0.0-beta.2\lib\net48\LabApi.dll</HintPath>
         </Reference>
         <Reference Include="Mirror">
-          <HintPath>$(EXILED_REFERENCES)\Mirror.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\15.0\Mirror.dll</HintPath>
+        </Reference>
+        <Reference Include="Northwood.SCPSL">
+          <HintPath>$(EXILED_REFERENCES)\15.0\Northwood.SCPSL-Publicized.dll</HintPath>
         </Reference>
         <Reference Include="Pooling">
           <HintPath>$(EXILED_REFERENCES)\Pooling.dll</HintPath>
@@ -92,9 +92,6 @@
         </Reference>
         <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
           <HintPath>packages\YamlDotNet.11.0.1\lib\net45\YamlDotNet.dll</HintPath>
-        </Reference>
-        <Reference Include="Yassa.LabApi, Version=1.2.0.0, Culture=neutral, processorArchitecture=Amd64">
-          <HintPath>packages\Yassa.LabApi.1.2.0\lib\net48\Yassa.LabApi.dll</HintPath>
         </Reference>
     </ItemGroup>
     <ItemGroup>
@@ -124,6 +121,7 @@
         <Compile Include="Translations\YassaFeatures.cs" />
     </ItemGroup>
     <ItemGroup>
+      <None Include="App.config" />
       <None Include="packages.config" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>

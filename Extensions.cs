@@ -8,8 +8,10 @@ using PlayerRoles;
 using PlayerRoles.PlayableScps;
 using PlayerRoles.RoleAssign;
 using UnityEngine;
+#if YASSA
 using UserSettings.ServerSpecific;
 using Yassa.LabApi.Features;
+#endif
 
 namespace FairScpSelection;
 
@@ -48,7 +50,7 @@ public static class Extensions
         var predictedRoles = new Dictionary<Player, RoleTypeId>();
         spawnReason = new Dictionary<Player, string>();
 
-        if (Core.Singleton == null || !entries.Any())
+        if (Core.Singleton == null)
             return predictedRoles;
         
         var minTickets = Mathf.Max(Core.Singleton.Config.TicketsDistribution.MinTickets, 0);

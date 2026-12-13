@@ -17,11 +17,13 @@ using MEC;
 using PlayerRoles;
 using PlayerRoles.RoleAssign;
 using UnityEngine;
+#if YASSA
 using UserSettings.ServerSpecific;
 using Yassa.LabApi.Features;
 using Yassa.LabApi.Features.Builders;
 using Yassa.LabApi.Interfaces;
 using Yassa.LabApi.Models;
+#endif
 using Logger = LabApi.Features.Console.Logger;
 using Version = System.Version;
 
@@ -367,7 +369,7 @@ public class Core : Plugin
         var minTickets = Mathf.Max(Config.TicketsDistribution.MinTickets, 0);
         var maxTickets = Mathf.Max(Config.TicketsDistribution.MaxTickets, 0);
         
-        var tickets = Translation.LobbyUiNoData;
+        var tickets = minTickets.ToString();
 
         if (TicketLoader.TicketsEntries.TryGetValue(player.UserId, out var ticketsEntry))
             tickets = Mathf.Clamp(ticketsEntry.Tickets, minTickets, maxTickets).ToString();
