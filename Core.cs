@@ -32,7 +32,7 @@ public class Core : Plugin
     public override string Name => "FairScpSelection";
     public override string Description => "Reworked SCP selection system that prioritizes player preferences";
     public override string Author => "CosmosZvezdochkin";
-    public override Version Version => new(1, 2, 0);
+    public override Version Version => new(1, 2, 0, 1);
     public override Version RequiredApiVersion => new(LabApiProperties.CompiledVersion);
     
     internal static Core Singleton;
@@ -367,7 +367,7 @@ public class Core : Plugin
         var minTickets = Mathf.Max(Config.TicketsDistribution.MinTickets, 0);
         var maxTickets = Mathf.Max(Config.TicketsDistribution.MaxTickets, 0);
         
-        var tickets = Translation.LobbyUiNoData;
+        var tickets = minTickets.ToString();
 
         if (TicketLoader.TicketsEntries.TryGetValue(player.UserId, out var ticketsEntry))
             tickets = Mathf.Clamp(ticketsEntry.Tickets, minTickets, maxTickets).ToString();

@@ -48,7 +48,7 @@ public static class Extensions
         var predictedRoles = new Dictionary<Player, RoleTypeId>();
         spawnReason = new Dictionary<Player, string>();
 
-        if (Core.Singleton == null || !entries.Any())
+        if (Core.Singleton == null)
             return predictedRoles;
         
         var minTickets = Mathf.Max(Core.Singleton.Config.TicketsDistribution.MinTickets, 0);
@@ -56,9 +56,6 @@ public static class Extensions
         var playerTickets = new Dictionary<Player, int>();
         
         var roleLimitations = new Dictionary<RoleTypeId, int>(Core.Singleton.RoleLimitations);
-
-        if (targetRolesNumber == 0 || roleLimitations.Count(x => x.Value > 0) == 0)
-            return predictedRoles;
         
         foreach (var player in Player.List.Where(x => x.HasSpawnPreferences()))
         {
@@ -89,8 +86,8 @@ public static class Extensions
 
             playerTickets[player] = tickets;
         }
-
-        if (!playerTickets.Any())
+        
+        if (!playerTickets.Any() || targetRolesNumber == 0 || roleLimitations.Count(x => x.Value > 0) == 0)
             return predictedRoles;
 
         var iteration = 0;
